@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حقيبة الاختبارات — الثانوية الثالثة بالخبر</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      direction: rtl;
+      min-height: 100vh;
+      background-color: #f6f3ed;
+      background-image:
+        radial-gradient(ellipse 70% 42% at 100% 100%, rgba(150, 185, 246, 0.58) 0%, rgba(177, 204, 239, 0.38) 34%, rgba(216, 229, 240, 0) 72%),
+        radial-gradient(ellipse 58% 34% at 35% 82%, rgba(188, 222, 232, 0.52) 0%, rgba(210, 230, 237, 0.26) 42%, rgba(231, 237, 238, 0) 78%),
+        radial-gradient(ellipse 54% 38% at 78% 70%, rgba(247, 225, 238, 0.44) 0%, rgba(248, 235, 240, 0.22) 46%, rgba(249, 242, 239, 0) 80%),
+        radial-gradient(ellipse 62% 48% at 90% 14%, rgba(205, 231, 228, 0.34) 0%, rgba(224, 236, 232, 0.16) 48%, rgba(244, 240, 234, 0) 82%),
+        linear-gradient(180deg, #faf1e6 0%, #f5f5ef 28%, #f7f3f1 52%, #e8f0f4 73%, #d8e7f1 100%);
+      background-attachment: fixed;
+    }
+
+    /* ─── Layout ─── */
+    header {
+      background: rgba(255,255,255,0.30);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.40);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+    }
+    .header-inner {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    @media (min-width: 768px) { .header-inner { padding: 24px 16px; gap: 16px; } }
+    .header-logo { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1)); }
+    @media (min-width: 768px) { .header-logo { width: 64px; height: 64px; } }
+    .header-title { font-size: 20px; font-weight: 800; color: #1e3a8a; }
+    @media (min-width: 768px) { .header-title { font-size: 24px; } }
+    .header-sub   { font-size: 14px; font-weight: 700; color: #155e75; margin-top: 2px; }
+    .header-meta  { font-size: 12px; color: #0891b2; margin-top: 2px; }
+    @media (max-width: 639px) { .header-meta { display: none; } }
+
+    /* tabs */
+    .tabs-wrap {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 0 8px;
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-wrap::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      color: #155e75;
+      border-radius: 12px 12px 0 0;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    @media (min-width: 768px) { .tab-btn { padding: 12px 20px; font-size: 14px; } }
+    .tab-btn:hover { background: rgba(255,255,255,0.40); }
+    .tab-btn.active { background: #fff; color: #155e75; box-shadow: 0 -2px 8px rgba(0,0,0,0.06); }
+    .tab-icon { width: 14px; height: 14px; }
+    @media (min-width: 768px) { .tab-icon { width: 16px; height: 16px; } }
+    .tab-btn.active .tab-icon { stroke: #0891b2; }
+
+    main { max-width: 896px; margin: 0 auto; padding: 20px 12px 40px; }
+    @media (min-width: 640px) { main { padding: 32px 16px; } }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* shared */
+    .card {
+      background: rgba(255,255,255,0.70);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .section-bar { width: 6px; height: 32px; border-radius: 9999px; flex-shrink: 0; }
+    .section-head h2 { font-size: 18px; font-weight: 800; color: #1e3a8a; }
+    @media (min-width: 768px) { .section-head h2 { font-size: 20px; } }
+    .section-sub { font-size: 13px; color: #64748b; margin-bottom: 24px; margin-right: 20px; }
+
+    /* ─── Cover ─── */
+    .cover-center { display: flex; flex-direction: column; align-items: center; padding: 16px 0 24px; }
+    .cover-main-card {
+      width: 100%;
+      max-width: 672px;
+      text-align: center;
+      padding: 32px 20px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.60);
+      border-top: 4px solid #67e8f9;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+    }
+    @media (min-width: 768px) { .cover-main-card { padding: 44px 40px; } }
+    .cover-logo { width: 80px; height: 80px; object-fit: contain; margin: 0 auto 16px; display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12)); }
+    @media (min-width: 768px) { .cover-logo { width: 96px; height: 96px; } }
+    .cover-title { font-size: 24px; font-weight: 800; color: #1e3a8a; margin-bottom: 8px; }
+    @media (min-width: 768px) { .cover-title { font-size: 30px; } }
+    .cover-school { font-weight: 700; font-size: 16px; color: #155e75; }
+    .cover-stage  { font-weight: 500; font-size: 15px; color: #0e7490; margin-top: 4px; }
+    .cover-semester { font-size: 13px; color: #0891b2; margin-top: 4px; }
+    .divider { height: 1px; background: linear-gradient(to left, transparent, #67e8f9, transparent); margin-top: 20px; }
+    .cover-motto {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #ecfeff, #f8f6fb);
+      border: 1px solid #a5f3fc;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .motto-star {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #06b6d4, #a99abc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .motto-star svg { width: 20px; height: 20px; fill: #fff; stroke: #fff; }
+    .motto-text { font-size: 14px; font-weight: 700; color: #164e63; line-height: 1.75; }
+    .motto-sub  { font-weight: 500; color: #0e7490; }
+
+    .link-btn {
+      width: 100%;
+      max-width: 672px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(to left, #0891b2, #917fa6);
+      border: 1px solid rgba(255,255,255,0.50);
+      border-radius: 24px;
+      padding: 24px;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.18), inset 0 0 0 1px rgba(165,243,252,0.4);
+      margin-bottom: 20px;
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+    @media (min-width: 768px) { .link-btn { padding: 32px; } }
+    .link-btn:hover { filter: brightness(1.08); transform: translateY(-4px); box-shadow: 0 16px 36px rgba(0,0,0,0.22); }
+    .link-btn:active { transform: scale(0.99); }
+    .link-icon-wrap {
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.20);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s;
+      margin-bottom: 12px;
+    }
+    .link-btn:hover .link-icon-wrap { background: rgba(255,255,255,0.30); }
+    .link-icon-wrap svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .link-label { font-size: 14px; color: rgba(255,255,255,0.85); font-weight: 600; margin-bottom: 4px; }
+    .link-main  { font-size: 17px; font-weight: 700; color: #fff; line-height: 1.75; }
+    .link-site  { margin-top: 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: rgba(255,255,255,0.80); }
+    .link-pill {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,0.30);
+      background: rgba(255,255,255,0.10);
+      border-radius: 9999px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      transition: background 0.2s;
+    }
+    .link-btn:hover .link-pill { background: rgba(255,255,255,0.20); }
+    .link-pill svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .staff-list { width: 100%; max-width: 672px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .staff-list { grid-template-columns: 1fr 1fr; gap: 16px; } }
+    .staff-card {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid rgba(255,255,255,0.60);
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .staff-card:hover { background: rgba(255,255,255,0.85); box-shadow: 0 6px 16px rgba(0,0,0,0.10); }
+    .staff-card.wide { grid-column: 1 / -1; align-items: flex-start; }
+    .staff-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .staff-icon svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .staff-role { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    .staff-name { font-size: 15px; font-weight: 700; color: #1e293b; line-height: 1.6; }
+    .staff-sub  { font-size: 12px; font-weight: 500; margin-right: 4px; }
+    .names-row  { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 2px; }
+
+    /* ─── Instructions ─── */
+    .instr-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      border: 1px solid #a5f3fc;
+      background: linear-gradient(135deg, #cffafe, #ffffff 50%, #f1eef7);
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+      margin-bottom: 20px;
+    }
+    @media (min-width: 768px) { .instr-hero { padding: 28px; } }
+    .instr-hero .blob-a { position: absolute; left: -48px; top: -48px; width: 144px; height: 144px; border-radius: 50%; background: rgba(210,201,223,0.30); }
+    .instr-hero .blob-b { position: absolute; bottom: -64px; right: 40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(103,232,249,0.20); }
+    .instr-hero-inner { position: relative; display: flex; flex-direction: column; gap: 20px; }
+    @media (min-width: 768px) { .instr-hero-inner { flex-direction: row; align-items: center; } }
+    .instr-hero-icon {
+      width: 64px; height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #06b6d4, #a99abc);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    }
+    .instr-hero-icon svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .instr-hero-body { flex: 1; }
+    .instr-hero-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: #78658f; margin-bottom: 4px; }
+    .instr-hero-title { font-size: 20px; font-weight: 800; color: #1e3a8a; }
+    @media (min-width: 768px) { .instr-hero-title { font-size: 24px; } }
+    .instr-hero-desc { margin-top: 8px; max-width: 42rem; font-size: 14px; line-height: 1.75; color: #164e63; }
+    .instr-count {
+      display: flex; align-items: center; gap: 12px;
+      border: 1px solid rgba(255,255,255,0.80);
+      background: rgba(255,255,255,0.60);
+      border-radius: 16px;
+      padding: 12px 16px;
+    }
+    @media (min-width: 768px) { .instr-count { flex-direction: column; gap: 0; text-align: center; } }
+    .instr-count b { font-size: 30px; font-weight: 800; color: #1e3a8a; }
+    .instr-count span { font-size: 12px; font-weight: 600; color: #155e75; }
+
+    .alert-box {
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      border: 1px solid;
+    }
+    .alert-box svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .alert-box h3 { font-weight: 700; color: #1e3a8a; }
+    .alert-box p { margin-top: 4px; font-size: 14px; font-weight: 500; line-height: 1.75; }
+    .alert-mauve { background: rgba(248,246,251,0.80); border-color: #e4ddec; }
+    .alert-mauve svg, .alert-mauve p { color: #493b5d; stroke: #917fa6; }
+    .alert-cyan { background: rgba(236,254,255,0.80); border-color: #a5f3fc; }
+    .alert-cyan svg { color: #0e7490; stroke: #0e7490; }
+    .alert-cyan p { color: #164e63; }
+
+    .instructions-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 768px) { .instructions-grid { grid-template-columns: 1fr 1fr; } }
+    .instr-item {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 16px;
+      border: 1px solid;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: instruction-rise 0.5s ease-out both;
+    }
+    .instr-item:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.10); }
+    .instr-item.cyan  { border-color: #a5f3fc; }
+    .instr-item.cyan:hover  { border-color: #67e8f9; }
+    .instr-item.mauve { border-color: #e4ddec; }
+    .instr-item.mauve:hover { border-color: #d2c9df; }
+    .instr-num {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.10);
+      transition: transform 0.2s;
+    }
+    .instr-item.cyan  .instr-num { background: #0891b2; }
+    .instr-item.mauve .instr-num { background: #a99abc; }
+    .instr-item:hover .instr-num { transform: scale(1.1); }
+    .instr-text { font-size: 14px; color: #334155; line-height: 1.75; padding-top: 4px; }
+    .instr-emphasis {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 8px;
+      row-gap: 4px;
+      margin-top: 8px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .summary-bar {
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 20px;
+      border: 1px solid #a5f3fc;
+      background: rgba(236,254,255,0.80);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .summary-bar svg { width: 24px; height: 24px; flex-shrink: 0; fill: none; stroke: #0e7490; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .summary-bar p { font-size: 14px; color: #164e63; font-weight: 500; line-height: 1.75; }
+
+    /* ─── Dismissal ─── */
+    .day-card {
+      background: rgba(255,255,255,0.70);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.60);
+      border-right: 4px solid;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      overflow: hidden;
+      margin-bottom: 12px;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .day-card:hover { background: rgba(255,255,255,0.90); box-shadow: 0 6px 16px rgba(0,0,0,0.10); }
+    .dismissal-card:hover { transform: translateY(-2px); }
+    .day-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.40);
+    }
+    .day-head svg { width: 16px; height: 16px; fill: none; stroke: #94a3b8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .day-name  { font-weight: 700; color: #1e293b; }
+    .day-sep   { color: #cbd5e1; }
+    .day-date  { font-size: 14px; color: #475569; font-weight: 500; }
+    .day-body  { padding: 16px; }
+    .dismissal-inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-radius: 12px;
+      border: 1px solid;
+      padding: 20px;
+    }
+    .dismissal-inner.highlight { border-color: #e4ddec; background: rgba(248,246,251,0.80); }
+    .dismissal-inner.normal { border-color: #cffafe; background: rgba(255,255,255,0.60); }
+    .time-badge {
+      flex-shrink: 0;
+      width: 48px; height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #06b6d4, #a99abc);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 18px rgba(169,154,188,0.18);
+      animation: time-glow 2.6s ease-in-out infinite;
+    }
+    @media (min-width: 768px) { .time-badge { width: 56px; height: 56px; } }
+    .time-badge svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (min-width: 768px) { .time-badge svg { width: 28px; height: 28px; } }
+    .time-who  { font-size: 12px; font-weight: 600; color: #0e7490; }
+    .time-row  { margin-top: 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+    .time-value { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; color: #1e3a8a; }
+    @media (min-width: 768px) { .time-value { font-size: 36px; } }
+    .time-label { font-size: 14px; font-weight: 600; color: #78658f; }
+
+    /* ─── Schedule ─── */
+    .grade-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .grade-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+    .grade-card {
+      position: relative;
+      background: rgba(255,255,255,0.70);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid;
+      border-radius: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      padding: 20px;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+    @media (min-width: 640px) { .grade-card { flex-direction: column; align-items: flex-start; } }
+    .grade-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(0,0,0,0.14); background: rgba(255,255,255,0.90); }
+    .grade-icon {
+      width: 48px; height: 48px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+    .grade-card:hover .grade-icon { transform: scale(1.1); }
+    @media (min-width: 640px) { .grade-icon { margin-bottom: 16px; } }
+    .grade-icon svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .grade-body { flex: 1; }
+    @media (min-width: 640px) { .grade-body { flex: none; } }
+    .grade-name  { font-size: 17px; font-weight: 700; color: #1e3a8a; margin-bottom: 4px; }
+    .grade-track { font-size: 12px; font-weight: 500; opacity: 0.7; }
+    .grade-days  { margin-top: 12px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: #64748b; }
+    .grade-days svg { width: 14px; height: 14px; fill: none; stroke: #64748b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .grade-arrow { margin-inline-start: auto; opacity: 0.5; transition: opacity 0.2s; }
+    @media (min-width: 640px) { .grade-arrow { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); } }
+    .grade-card:hover .grade-arrow { opacity: 1; }
+    .grade-arrow svg { width: 20px; height: 20px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .schedule-detail { display: none; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0891b2;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: #155e75; }
+    .back-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(180deg); }
+
+    .periods-grid { padding: 16px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .periods-grid { grid-template-columns: 1fr 1fr; } }
+    .period-item {
+      background: rgba(255,255,255,0.60);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(255,255,255,0.50);
+    }
+    .period-icon {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: #0891b2;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .period-icon svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .period-label { font-size: 12px; color: #0891b2; font-weight: 600; margin-bottom: 2px; }
+    .period-name  { font-weight: 700; font-size: 14px; color: #1e293b; }
+    .period-code  { font-weight: 400; color: #94a3b8; margin-right: 4px; }
+    .period-time  { font-size: 12px; color: #917fa6; font-weight: 500; margin-top: 2px; display: flex; align-items: center; gap: 4px; }
+    .period-time svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .schedule-note {
+      background: rgba(255,255,255,0.50);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.50);
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .schedule-note svg { width: 16px; height: 16px; fill: none; stroke: #94a3b8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* ─── Family ─── */
+    .family-intro {
+      background: rgba(248,246,251,0.80);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid #e4ddec;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .family-intro .staff-icon { margin-top: 0; }
+    .family-intro p { font-size: 14px; font-weight: 500; color: #493b5d; line-height: 1.75; padding-top: 4px; }
+    .family-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .family-grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
+    .family-card {
+      background: rgba(255,255,255,0.70);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 16px;
+      border: 1px solid;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .family-card:hover { background: rgba(255,255,255,0.90); box-shadow: 0 6px 16px rgba(0,0,0,0.10); }
+    .family-card.cyan  { border-color: #a5f3fc; }
+    .family-card.mauve { border-color: #e4ddec; }
+    .family-card-title { font-size: 14px; font-weight: 700; color: #1e3a8a; margin-bottom: 4px; }
+    .family-card-desc  { font-size: 14px; color: #475569; line-height: 1.65; }
+    .family-footer {
+      margin-top: 20px;
+      background: rgba(120,101,143,0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .family-footer svg { width: 24px; height: 24px; flex-shrink: 0; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .family-footer p { font-size: 14px; font-weight: 500; color: #fff; line-height: 1.75; }
+
+    /* ─── Animations ─── */
+    @keyframes instruction-rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes time-glow {
+      0%, 100% { box-shadow: 0 8px 18px rgba(169,154,188,0.18); }
+      50%      { box-shadow: 0 10px 24px rgba(169,154,188,0.38); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .instr-item, .time-badge { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <img src="https://i.ibb.co/99P8qrJS/image.png" alt="شعار وزارة التعليم" class="header-logo" />
+    <div>
+      <div class="header-title">حقيبة الاختبارات</div>
+      <div class="header-sub">الثانوية الثالثة بالخبر</div>
+      <div class="header-meta">المرحلة الثانوية — الفصل الدراسي الأول للعام 1448هـ</div>
+    </div>
+  </div>
+
+  <div class="tabs-wrap" id="tabs"></div>
+</header>
+
+<main>
+
+  <!-- ════════════════ COVER ════════════════ -->
+  <div id="panel-cover" class="panel active">
+    <div class="cover-center">
+
+      <div class="card cover-main-card">
+        <img src="https://i.ibb.co/99P8qrJS/image.png" alt="شعار وزارة التعليم" class="cover-logo" />
+        <div class="cover-title">حقيبة الاختبارات</div>
+        <div class="cover-school">الثانوية الثالثة بالخبر</div>
+        <div class="cover-stage">المرحلة الثانوية</div>
+        <div class="cover-semester">الفصل الدراسي الأول للعام 1448هـ</div>
+        <div class="divider"></div>
+        <div class="cover-motto">
+          <div class="motto-star">
+            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="motto-text">
+            لكل طالبة طموحة<br />
+            <span class="motto-sub">ثقي بأن حصاد التعب إنجاز يفوق التوقعات، فلتكن خطواتكِ واثقة ومسدَدة</span>
+          </p>
+        </div>
+      </div>
+
+      <a href="https://third3.org/" target="_blank" rel="noopener noreferrer" class="link-btn">
+        <div class="link-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+        <div class="link-label">نظام لجان الاختبارات</div>
+        <div class="link-main">لمعرفة رقم اللجنة الخاصة بك اضغط هنا</div>
+        <div class="link-site">third3.org</div>
+        <div class="link-pill">
+          <span>اضغطي للانتقال إلى النظام</span>
+          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+      </a>
+
+      <div class="staff-list">
+        <div class="card staff-card wide">
+          <div class="staff-icon" style="background:linear-gradient(135deg,#06b6d4,#917fa6)">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <div class="staff-role" style="color:#917fa6">فريق العمل ( الإعداد و التنفيذ )</div>
+            <div class="names-row">
+              <div class="staff-name">
+                رانية بنت أحمد المعيلي
+                <span class="staff-sub" style="color:#917fa6">( الشؤون الطلابية )</span>
+              </div>
+              <div class="staff-name">
+                أمل بنت عبدالله اليوسف
+                <span class="staff-sub" style="color:#917fa6">( مسجلة المعلومات )</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card staff-card">
+          <div class="staff-icon" style="background:#0891b2">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <div class="staff-role" style="color:#0891b2">مديرة المدرسة</div>
+            <div class="staff-name">منى بنت موسى الزهراني</div>
+          </div>
+        </div>
+
+        <div class="card staff-card">
+          <div class="staff-icon" style="background:#917fa6">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <div class="staff-role" style="color:#917fa6">وكيلة الشؤون الطلابية</div>
+            <div class="staff-name">ميساء بنت محمد الدوسري</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════ SCHEDULE ════════════════ -->
+  <div id="panel-schedule" class="panel">
+    <div id="grade-selection">
+      <div class="section-head">
+        <div class="section-bar" style="background:#0891b2"></div>
+        <h2>اختر المرحلة الدراسية</h2>
+      </div>
+      <p class="section-sub">اختر الصف الدراسي للاطلاع على جدول الاختبارات النهائية الخاص به.</p>
+      <div class="grade-grid" id="grade-grid"></div>
+    </div>
+    <div id="schedule-detail" class="schedule-detail"></div>
+  </div>
+
+  <!-- ════════════════ DISMISSAL ════════════════ -->
+  <div id="panel-dismissal" class="panel">
+    <div class="section-head">
+      <div class="section-bar" style="background:#a99abc"></div>
+      <h2>زمن خروج الطالبات</h2>
+    </div>
+    <p class="section-sub">مواعيد خروج الطالبات خلال فترة الاختبارات النهائية</p>
+
+    <div class="alert-box alert-mauve">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p>تم اعتماد موعد خروج موحد لجميع الطالبات في كل يوم، ويظهر الوقت بشكل واضح داخل كل بطاقة.</p>
+    </div>
+
+    <div id="dismissal-list"></div>
+  </div>
+
+  <!-- ════════════════ INSTRUCTIONS ════════════════ -->
+  <div id="panel-instructions" class="panel">
+    <div class="instr-hero">
+      <div class="blob-a"></div>
+      <div class="blob-b"></div>
+      <div class="instr-hero-inner">
+        <div class="instr-hero-icon">
+          <svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div class="instr-hero-body">
+          <div class="instr-hero-eyebrow">دليل الاختبارات</div>
+          <h2 class="instr-hero-title">تعليمات الاختبارات للطالبات</h2>
+          <p class="instr-hero-desc">إرشادات رسمية تساعدكِ على الاستعداد والالتزام داخل قاعة الاختبار بهدوء ومسؤولية.</p>
+        </div>
+        <div class="instr-count">
+          <b id="instr-count">13</b>
+          <span>تعليمة أساسية</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-box alert-mauve">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>
+        <h3>قبل بدء الاختبار</h3>
+        <p>اقرئي التعليمات كاملة، واحرصي على الحضور المبكر والاستعداد بالأدوات المسموح بها.</p>
+      </div>
+    </div>
+
+    <div class="instructions-grid" id="instructions-list"></div>
+
+    <div class="summary-bar">
+      <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <p>الالتزام بهذه التعليمات يساهم في نجاح العملية التعليمية ويضمن بيئة اختبار عادلة للجميع.</p>
+    </div>
+  </div>
+
+  <!-- ════════════════ FAMILY ════════════════ -->
+  <div id="panel-family" class="panel">
+    <div class="section-head" style="margin-bottom:20px">
+      <div class="section-bar" style="background:#917fa6"></div>
+      <h2>دور الأسرة فترة الاختبارات</h2>
+    </div>
+
+    <div class="family-intro">
+      <div class="staff-icon" style="background:#917fa6">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <p>للأسرة دور أساسي في رفع همم أبنائهم وتهيئتهم لأداء الاختبارات بكل يسر وسهولة.</p>
+    </div>
+
+    <div class="family-grid" id="family-grid"></div>
+
+    <div class="family-footer">
+      <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <p>الأسرة الداعمة هي الركيزة الأولى لنجاح الطالبة وتفوقها في اختباراتها.</p>
+    </div>
+  </div>
+
+</main>
+
+<script>
+/* ─── Data ─── */
+var instructions = [
+  { text: 'الحضور المبكر قبل بداية الاختبار بنصف ساعة والحذر من التأخر.' },
+  { text: 'ألا تحمل الطالبة معها إلى قاعة الاختبار أي ورقة أو كتاب أو مذكرة عدا الأدوات الكتابية التي تحتاجها للاختبار، على أن تكون الأدوات المسموح بها خالية تمامًا من أي معلومات سواء كانت رمزًا أو معادلة أو ما شابه ذلك.' },
+  { text: 'أن تكتب الطالبة في ورقة إجابتها بالحبر الأزرق اسمها وإجابتها بخط واضح.' },
+  { text: 'ألا تغش أو تحاول الغش أو التغشيش بأي وسيلة كانت، ومن ثبت غشها تطبق عليها الإجراءات حسب ما ورد في القواعد التنفيذية للائحة تقويم الطالبة.' },
+  { text: 'ألا تقوم الطالبة بأي عمل أو تصرف من شأنه الإخلال بالنظام أو مخالفة لوائح وتعليمات الاختبارات أو التسبب في إحداث فوضى في قاعة الاختبار أو التطاول على أحد المسؤولين بكلام غير لائق أو منافٍ للآداب.' },
+  { text: 'يمنع منعًا باتًا دخول أجهزة الهاتف إلى قاعة الاختبار، ولا يجوز بأي حال من الأحوال استخدامه أثناء اختبار أي مادة، ويُعتبر ذلك غشًا.' },
+  { text: 'يسمح باستخدام الآلة الحاسبة أثناء الاختبارات لجميع صفوف المرحلة الثانوية والمرحلة المتوسطة بشرط أن لا تكون من الآلات التي يمكن برمجتها أو تخزين المعلومات فيها أو تلك التي تقوم بإجراء العمليات الإحصائية أو الرسوم البيانية أو إيجاد التفاضل والتكامل.' },
+  { text: 'لا يسمح لأي طالبة بتسليم ورقة إجابتها قبل مضي نصف الوقت المحدد للإجابة.' },
+  { text: 'تسلّم الطالبات أوراق إجاباتهن للملاحظات بموجب كشوف يوقّعن عليها، وعلى الملاحظات التأكد من كتابة اسم الطالبة وصفها الدراسي وعدد أوراق الطالبات وتوقيعاتهن، ويُكتب الاسم الصريح للملاحظة وتوقيعها.' },
+  { text: 'عدم إحضار جهاز الجوال وكافة أجهزة الاتصال (ساعة آبل).' },
+  {
+    text: 'عدم تبادل الأدوات الخاصة بين الطالبات، وإحضار الأدوات الخاصة بكل طالبة معها',
+    emphasized: '( القلم الأزرق / القلم الرصاص / الممحاة )',
+  },
+  { text: 'عدم التغيب عن الاختبارات (التقييم، الاختبارات النهائية).' },
+  { text: 'تفعيل نظام نور للاطلاع على نتائج الفترات ونتائج نهاية الفصل الدراسي والمواظبة.' },
+];
+
+var schedules = {
+  first: {
+    title: 'الأول ثانوي', track: 'المسار المشترك',
+    style: { border: '#67e8f9', text: '#0e7490', badge: '#06b6d4' },
+    days: [
+      { day: 'الخميس', date: '22/7/1448هـ', periods: [
+        { name: 'اللغة الإنجليزية', code: '1-1', period: 'الفترة الأولى', time: '7:30 – 10:00' },
+        { name: 'كفايات لغوية', code: '1-1', period: 'الفترة الثانية', time: '10:15 – 12:15' },
+      ]},
+      { day: 'الأحد',    date: '25/7/1448هـ', periods: [{ name: 'رياضيات',  code: '1-1', time: '7:30 – 10:00' }] },
+      { day: 'الاثنين',  date: '26/7/1448هـ', periods: [{ name: 'الكيمياء', code: '1',   time: '7:30 – 9:30'  }] },
+      { day: 'الثلاثاء', date: '27/7/1448هـ', periods: [{ name: 'الأحياء',  code: '1',   time: '7:30 – 9:30'  }] },
+    ],
+  },
+  second: {
+    title: 'الثاني ثانوي', track: 'المسار العام',
+    style: { border: '#d2c9df', text: '#78658f', badge: '#a99abc' },
+    days: [
+      { day: 'الخميس', date: '22/7/1448هـ', periods: [
+        { name: 'الأحياء', code: '2-1', period: 'الفترة الأولى', time: '7:30 – 9:30' },
+        { name: 'لغة إنجليزية', code: '2-1', period: 'الفترة الثانية', time: '10:15 – 12:45' },
+      ]},
+      { day: 'الأحد',    date: '25/7/1448هـ', periods: [{ name: 'الكيمياء',        code: '2-1', time: '7:30 – 10:00' }] },
+      { day: 'الاثنين',  date: '26/7/1448هـ', periods: [{ name: 'الرياضيات',       code: '2-1', time: '7:30 – 10:00' }] },
+      { day: 'الثلاثاء', date: '27/7/1448هـ', periods: [{ name: 'الفيزياء',        code: '2-1', time: '7:30 – 9:30'  }] },
+      { day: 'الأربعاء', date: '28/7/1448هـ', periods: [{ name: 'الكفايات اللغوية', code: '2-1', time: '7:30 – 10:00' }] },
+    ],
+  },
+  third: {
+    title: 'الثالث ثانوي', track: 'المسار العام',
+    style: { border: '#67e8f9', text: '#0e7490', badge: '#0891b2' },
+    days: [
+      { day: 'الخميس', date: '22/7/1448هـ', periods: [
+        { name: 'علوم الأرض والفضاء', code: '3-1', period: 'الفترة الأولى', time: '7:30 – 9:30' },
+        { name: 'لغة إنجليزية', code: '3-1', period: 'الفترة الثانية', time: '10:15 – 12:15' },
+      ]},
+      { day: 'الأحد',    date: '25/7/1448هـ', periods: [{ name: 'الرياضيات', code: '3-1', time: '7:30 – 9:30'  }] },
+      { day: 'الاثنين',  date: '26/7/1448هـ', periods: [{ name: 'الكيمياء',  code: '3',   time: '7:30 – 9:30'  }] },
+      { day: 'الثلاثاء', date: '27/7/1448هـ', periods: [{ name: 'الفيزياء',  code: '3-1', time: '7:30 – 10:00' }] },
+    ],
+  },
+};
+
+var dismissalDays = [
+  { day: 'الخميس',   date: '22/7/1448هـ', time: '12:30', highlight: true  },
+  { day: 'الأحد',    date: '25/7/1448هـ', time: '10:00', highlight: false },
+  { day: 'الاثنين',  date: '26/7/1448هـ', time: '10:00', highlight: false },
+  { day: 'الثلاثاء', date: '27/7/1448هـ', time: '10:00', highlight: false },
+  { day: 'الأربعاء', date: '28/7/1448هـ', time: '9:30',  highlight: false },
+];
+
+var familyCards = [
+  { icon: 'star',     tone: 'cyan',  title: 'التشجيع ورفع المعنويات', desc: 'تشجيع الأبناء والرفع من معنوياتهم لمنحهم الثقة بالنفس وتحفيزهم على العطاء.' },
+  { icon: 'home',     tone: 'mauve', title: 'البيئة المحفزة',         desc: 'إيجاد بيئة محفزة وداعمة داخل المنزل تُعين الطالبة على التركيز والمذاكرة.' },
+  { icon: 'moon',     tone: 'cyan',  title: 'توفير سبل الراحة',       desc: 'الحرص على الراحة الكافية وتنظيم أوقات النوم والاستيقاظ خلال فترة الاختبارات.' },
+  { icon: 'backpack', tone: 'mauve', title: 'توفير الاحتياجات',       desc: 'توفير جميع احتياجات الطالبة من أدوات دراسية ومستلزمات الاختبار قبل موعده.' },
+  { icon: 'heart',    tone: 'cyan',  title: 'التغذية السليمة',        desc: 'الاعتناء بالتغذية السليمة وتقديم وجبات صحية ومتوازنة تدعم نشاط الذاكرة والتركيز.' },
+];
+
+var tabs = [
+  { key: 'cover',        label: 'الغلاف' },
+  { key: 'schedule',     label: 'جداول الاختبارات' },
+  { key: 'dismissal',    label: 'زمن الخروج' },
+  { key: 'instructions', label: 'تعليمات الاختبارات' },
+  { key: 'family',       label: 'دور الأسرة' },
+];
+
+var dayAccents = ['#22d3ee', '#bdb3d2', '#22d3ee', '#d2c9df'];
+
+/* ─── SVG snippets ─── */
+var svg = {
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  cap: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+  chevron: '<polyline points="15 18 9 12 15 6"/>',
+  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+  alert: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+  star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+  backpack: '<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M8 21v-5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5"/><path d="M8 10h8"/>',
+  heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+  clipboard: '<rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>',
+};
+function icon(name, size, color) {
+  return '<svg width="' + size + '" height="' + size + '" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">' + svg[name] + '</svg>';
+}
+
+/* ─── Tabs ─── */
+var tabsWrap = document.getElementById('tabs');
+var tabIcons = { cover: 'home', schedule: 'calendar', dismissal: 'logout', instructions: 'clipboard', family: 'heart' };
+tabs.forEach(function (t) {
+  var btn = document.createElement('button');
+  btn.className = 'tab-btn' + (t.key === 'cover' ? ' active' : '');
+  btn.innerHTML = icon(tabIcons[t.key], 16) + t.label;
+  btn.querySelector('svg').setAttribute('class', 'tab-icon');
+  btn.addEventListener('click', function () { switchTab(t.key, btn); });
+  tabsWrap.appendChild(btn);
+});
+
+function switchTab(key, btn) {
+  var panels = document.querySelectorAll('.panel');
+  for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+  document.getElementById('panel-' + key).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (key !== 'schedule') {
+    document.getElementById('grade-selection').style.display = '';
+    document.getElementById('schedule-detail').style.display = 'none';
+  }
+}
+
+/* ─── Instructions ─── */
+document.getElementById('instr-count').textContent = instructions.length;
+var instrList = document.getElementById('instructions-list');
+instructions.forEach(function (item, i) {
+  var tone = i % 2 === 0 ? 'cyan' : 'mauve';
+  var el = document.createElement('article');
+  el.className = 'instr-item ' + tone;
+  el.style.animationDelay = (i * 45) + 'ms';
+  el.innerHTML =
+    '<span class="instr-num">' + String(i + 1).padStart(2, '0') + '</span>' +
+    '<p class="instr-text">' + item.text +
+    (item.emphasized ? '<span class="instr-emphasis">' + item.emphasized + '</span>' : '') +
+    '</p>';
+  instrList.appendChild(el);
+});
+
+/* ─── Grade cards ─── */
+var gradeGrid = document.getElementById('grade-grid');
+Object.keys(schedules).forEach(function (key) {
+  var sch = schedules[key];
+  var s = sch.style;
+  var el = document.createElement('div');
+  el.className = 'grade-card';
+  el.style.borderColor = s.border;
+  el.innerHTML =
+    '<div class="grade-icon" style="background:' + s.badge + '">' + icon('cap', 24, '#fff') + '</div>' +
+    '<div class="grade-body">' +
+      '<div class="grade-name">' + sch.title + '</div>' +
+      (sch.track ? '<div class="grade-track" style="color:' + s.text + '">' + sch.track + '</div>' : '') +
+      '<div class="grade-days"><svg fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">' + svg.calendar + '</svg><span>' + sch.days.length + ' أيام اختبار</span></div>' +
+    '</div>' +
+    '<div class="grade-arrow"><svg stroke="' + s.text + '" viewBox="0 0 24 24">' + svg.chevron + '</svg></div>';
+  el.addEventListener('click', function () { showSchedule(key); });
+  gradeGrid.appendChild(el);
+});
+
+/* ─── Dismissal ─── */
+var disList = document.getElementById('dismissal-list');
+dismissalDays.forEach(function (d, idx) {
+  var accent = dayAccents[idx % dayAccents.length];
+  var el = document.createElement('div');
+  el.className = 'day-card dismissal-card';
+  el.style.borderRightColor = accent;
+  el.innerHTML =
+    '<div class="day-head">' +
+      '<svg fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">' + svg.calendar + '</svg>' +
+      '<span class="day-name">' + d.day + '</span>' +
+      '<span class="day-sep">|</span>' +
+      '<span class="day-date">' + d.date + '</span>' +
+    '</div>' +
+    '<div class="day-body">' +
+      '<div class="dismissal-inner ' + (d.highlight ? 'highlight' : 'normal') + '">' +
+        '<div class="time-badge"><svg fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">' + svg.clock + '</svg></div>' +
+        '<div style="flex:1">' +
+          '<p class="time-who">جميع الطالبات</p>' +
+          '<div class="time-row">' +
+            '<span class="time-value">' + d.time + '</span>' +
+            '<span class="time-label">موعد الخروج</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  disList.appendChild(el);
+});
+
+/* ─── Family ─── */
+var famGrid = document.getElementById('family-grid');
+familyCards.forEach(function (c) {
+  var el = document.createElement('div');
+  el.className = 'family-card ' + c.tone;
+  var badgeColor = c.tone === 'cyan' ? '#0891b2' : '#917fa6';
+  el.innerHTML =
+    '<div class="staff-icon" style="background:' + badgeColor + '"><svg fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">' + svg[c.icon] + '</svg></div>' +
+    '<div>' +
+      '<div class="family-card-title">' + c.title + '</div>' +
+      '<div class="family-card-desc">' + c.desc + '</div>' +
+    '</div>';
+  famGrid.appendChild(el);
+});
+
+/* ─── Schedule detail ─── */
+function showSchedule(key) {
+  var sch = schedules[key];
+  document.getElementById('grade-selection').style.display = 'none';
+  var detail = document.getElementById('schedule-detail');
+  detail.style.display = 'block';
+
+  var daysHtml = sch.days.map(function (d, idx) {
+    var accent = dayAccents[idx % dayAccents.length];
+    var periodsHtml = d.periods.map(function (p) {
+      return '<div class="period-item">' +
+        '<div class="period-icon"><svg fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">' + svg.clock + '</svg></div>' +
+        '<div>' +
+          (p.period ? '<div class="period-label">' + p.period + '</div>' : '') +
+          '<div class="period-name">' + p.name + (p.code ? '<span class="period-code">(' + p.code + ')</span>' : '') + '</div>' +
+          (p.time ? '<div class="period-time"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">' + svg.clock + '</svg>' + p.time + '</div>' : '') +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="day-card" style="border-right-color:' + accent + '">' +
+      '<div class="day-head">' +
+        '<svg fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">' + svg.calendar + '</svg>' +
+        '<span class="day-name">' + d.day + '</span>' +
+        '<span class="day-sep">|</span>' +
+        '<span class="day-date">' + d.date + '</span>' +
+      '</div>' +
+      '<div class="periods-grid">' + periodsHtml + '</div>' +
+    '</div>';
+  }).join('');
+
+  detail.innerHTML =
+    '<div class="section-head" style="margin-bottom:20px">' +
+      '<button class="back-btn" id="back-btn"><svg viewBox="0 0 24 24">' + svg.chevron + '</svg>رجوع</button>' +
+      '<div class="section-bar" style="background:#0891b2"></div>' +
+      '<h2 style="font-size:16px">' +
+        'جدول اختبارات ' + sch.title +
+        (sch.track ? '<span style="font-size:13px;font-weight:400;color:#64748b;margin-right:8px">(' + sch.track + ')</span>' : '') +
+      '</h2>' +
+    '</div>' +
+    daysHtml +
+    '<div class="schedule-note">' +
+      '<svg fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">' + svg.alert + '</svg>' +
+      '<span>جميع الاختبارات النهائية للفصل الدراسي الأول للعام 1448هـ</span>' +
+    '</div>';
+
+  document.getElementById('back-btn').addEventListener('click', backToGrades);
+}
+
+function backToGrades() {
+  document.getElementById('grade-selection').style.display = '';
+  document.getElementById('schedule-detail').style.display = 'none';
+}
+</script>
+</body>
+</html>
